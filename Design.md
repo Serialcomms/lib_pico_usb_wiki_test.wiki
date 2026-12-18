@@ -1,3 +1,23 @@
+Contents:
+
+1. [Goals](#goals)
+2. [Layers](#layers)
+3. [Start-up](#start-up)
+4. [Interrupt handler](#interrupt-handler)
+5. [Endpoint 0](#endpoint-0)
+6. [Endpoints 1 to 15](#endpoints-1-to-15)
+7. [Thread context and the second core](#thread-context-and-the-second-core)
+8. [CDC/ACM](#cdcacm)
+9. [HID](#hid)
+10. [CDC/NCM](#cdcncm)
+11. [CDC/NCM with lib_pico_ipv4](#cdcncm-with-lib_pico_ipv4)
+12. [CDC/NCM as a DHCP client](#cdcncm-as-a-dhcp-client)
+13. [A server on the device](#a-server-on-the-device)
+14. [Mass storage](#mass-storage)
+15. [Microsoft OS descriptors](#microsoft-os-descriptors)
+16. [What is deliberately not here](#what-is-deliberately-not-here)
+17. [Adding a class](#adding-a-class)
+
 ## Goals
 
 * Readable: small files, small functions, one job each. Someone who knows
