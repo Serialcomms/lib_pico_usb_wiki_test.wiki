@@ -1,7 +1,5 @@
-Copied from lib_pico_ipv4 at commit `27fd6fe`, unchanged apart from links
-and header paths. Its README is [../README.md](IPv4), with its
-status section and the parts about examples, tests and documents not
-carried here taken out.
+The IPv4 stack's own documents. Its overview and the two examples it
+documents are in [../README.md](IPv4).
 
 | Document | Contents |
 |---|---|
@@ -12,10 +10,10 @@ carried here taken out.
 | [LWIP_COMPARISON.md](IPv4-lwIP-Comparison) | Static footprint against lwIP 2.2.1, carrying the same services |
 | [GLOSSARY.md](IPv4-Glossary) | Abbreviations |
 
-Paths in these documents, and in [../README.md](IPv4), are relative
-to the lib_pico_ipv4 repository.
-Its library folder is `../` here. `test/` and its examples are not in
-this repository, except `ncm_webpage` and `ncm_sockets`, which are in
-`../../examples/`; of `tools/`, only `map_footprint.py` is. Its
-`examples/ncm_http` is not this repository's `examples/ncm_http`.
-lib_pico_usb is this repository's `../../lib_pico_usb/`.
+Paths to the stack's own files (`core/`, `include/`, `tcp/`, `tools/`) are
+relative to `lib_pico_ipv4/`; `examples/` and `test/` are the repository's.
+The stack was developed against a host test suite of its own (`test_dhcp_*`,
+`test_sntp_*`, the DNS and TCP tests), which these documents cite as the
+evidence for their conformance tables; that suite is not part of this
+repository. Here, `test/sshd` and `test/iperf` run the stack's core and TCP
+on a TAP interface against real clients ([TESTING.md](Testing)).

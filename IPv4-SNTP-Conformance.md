@@ -88,10 +88,11 @@ The library alone does not make an application conform. The application:
   (b));
 * resolves the server's name again before each request (RFC 4330 10 (6)).
 
-`examples/ncm_http/main.c` and `examples/ncm_webpage/main.c` do all four.
+`examples/ncm_ntp/main.c`, `examples/ncm_http/main.c` and
+`examples/ncm_webpage/main.c` do all four.
 
 ## Tests
 
-`test/host/test_main.c`, `test_sntp_*`: request format, each reply check,
-each kiss code class, the root distance limit, the held request and the
-2036 era.
+The stack's own host test suite, `test_sntp_*` (not part of this
+repository): request format, each reply check, each kiss code class, the
+root distance limit, the held request and the 2036 era.

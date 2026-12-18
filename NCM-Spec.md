@@ -222,9 +222,9 @@ cmake -DIPERF_NCM_NTB_IN_SIZE=8192 -DIPERF_NCM_NTB_OUT_SIZE=8192 ...   # four
 **The figures below were measured before the move to lib_pico_ipv4**, on
 the previous TCP stack, and need re-measuring. They are kept for the NCM conclusions,
 which do not depend on the TCP stack. lib_pico_ipv4's own measurements on
-the same board and host (its README, *ncm_iperf*: library-default NTBs of
-2048, transmit queue 2048, send buffer 5840) are 7110 kbit/s host to device
-and 7910 device to host.
+the same board and host, taken with the stack's simpler iPerf endpoint
+during its development (library-default NTBs of 2048, transmit queue 2048,
+send buffer 5840), are 7110 kbit/s host to device and 7910 device to host.
 
 **On the transmit path, aggregation turned out to be impossible rather
 than unmeasured.** `PICO_USB_NCM_TX_QUEUE_SIZE` defaults to 2048 bytes,

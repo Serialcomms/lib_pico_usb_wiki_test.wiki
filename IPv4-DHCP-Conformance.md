@@ -110,6 +110,8 @@ nor announced.
 
 ## Tests
 
-`test/host/test_main.c`, `test_dhcp_*`: every state transition, each message's
-fields and options against table 5, the address check and DECLINE, lease
-timing, renewal and rebinding, malformed replies.
+The stack's own host test suite, `test_dhcp_*` (not part of this
+repository): every state transition, each message's fields and options
+against table 5, the address check and DECLINE, lease timing, renewal and
+rebinding, malformed replies. On hardware, `examples/ncm_ntp` takes a
+lease from Ubuntu shared mode (Tiny 2350).

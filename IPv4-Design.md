@@ -634,12 +634,16 @@ does (locally administered, one bit flipped).
 
 ## Tests
 
-`test/host` builds the stack with the system compiler against a fake async
-context on simulated time and a fake link, with ASan and UBSan, once as
-C11 and once as C23. The test plays the host and uses its own checksum
-routine and its own DNS message writer.
+The stack was developed against a host test suite of its own, not part of
+this repository: the stack built with the system compiler against a fake
+async context on simulated time and a fake link, with ASan and UBSan, once
+as C11 and once as C23. The test played the host and used its own checksum
+routine and its own DNS message writer. Socket calls that wait were tested
+without threads: the platform's wait ran the next step of a script (the
+peer's next segment, an ARP reply, a DNS answer), then simulated time, and
+returned when the socket was signalled or the time was up.
 
-Socket calls that wait are tested without threads: the platform's wait
-runs the next step of a script (the peer's next segment, an ARP reply, a
-DNS answer), then simulated time, and returns when the socket is
-signalled or the time is up.
+In this repository, `test/sshd` and `test/iperf` run the stack's core and
+TCP on that fake async context, moved on by the wall clock, over a Linux
+TAP interface against OpenSSH and iperf 2
+([TESTING.md](Testing)).

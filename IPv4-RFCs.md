@@ -263,7 +263,7 @@ surplus area that RFC 9868 puts options in is ignored.
 
 | RFC | Title | Status | Used for |
 |---|---|---|---|
-| 862 | Echo Protocol | Internet Standard (STD 20) | `examples/ncm_dhcp` and `ncm_http` echo on port 7 |
-| 9110 | HTTP Semantics | Internet Standard (STD 97) | `examples/ncm_http` answers every request with one page; not a conforming server |
-| 6761 | Special-Use Domain Names | Proposed Standard | `example.com` and friends in the DNS tests |
+| 862 | Echo Protocol | Internet Standard (STD 20) | `examples/ncm_sockets` echoes on port 7 |
+| 9110 | HTTP Semantics | Internet Standard (STD 97) | `examples/ncm_webpage` and `examples/ncm_http` serve one page; not conforming servers |
+| 6761 | Special-Use Domain Names | Proposed Standard | `example.com` and friends in the stack's DNS tests and the `ncm_sockets` lookup service |
 | 3692 | Assigning Experimental and Testing Numbers Considered Useful | Best Current Practice (BCP 82) | Protocol number 253 as the unregistered protocol |

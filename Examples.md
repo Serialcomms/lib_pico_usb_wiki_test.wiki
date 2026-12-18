@@ -121,9 +121,9 @@ Configure-time options:
 
 ### Results
 
-To be measured on this version. lib_pico_ipv4's README gives, for its own
-iPerf example on a Tiny 2350 with a 5840-byte send buffer, 7110 kbit/s host
-to device and 7910 device to host. The NCM sizes above are the optimum
+To be measured on this version. The stack's simpler iPerf endpoint, used
+during its development, measured 7110 kbit/s host to device and 7910 device
+to host on a Tiny 2350 with a 5840-byte send buffer. The NCM sizes above are the optimum
 measured with this library's earlier stack: an 8192-byte TX queue lets
 transmit aggregate, NTB IN 8192 helps transmit, and NTB OUT 4096 is the
 knee for receive, since Linux puts two datagrams in a 4096 block.

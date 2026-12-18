@@ -49,7 +49,7 @@ against Windows 10, Ubuntu and macOS hosts. Sections below expand on tap.
 | SSH client (`pico_usb_ncm_ssh`) | `ssh_client` on RP2040 and RP2350 against OpenSSH | Ubuntu (Tiny 2350) |
 | Web page (`ncm_webpage`) | | Ubuntu (Tiny 2350) |
 | Sockets (`ncm_sockets`) | | Ubuntu (Tiny 2350), in lib_pico_ipv4 |
-| Throughput (`ncm_iperf`) | | 7110 kbit/s to the device, 7910 from it: lib_pico_ipv4's own iPerf example (Tiny 2350); this repo's example not yet measured |
+| Throughput (`ncm_iperf`) | | 7110 kbit/s to the device, 7910 from it, with the stack's simpler iPerf endpoint during its development (Tiny 2350); this repository's example not yet measured |
 | SSH console server (`pico_usb_ncm_sshd`) | OpenSSH against the server on a PC (`test/sshd`, TAP interface) | not yet on hardware |
 
 The "Tested on" column was taken with an earlier version of this library

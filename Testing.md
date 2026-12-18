@@ -3,25 +3,27 @@ Contents:
 1. [Syntax check](#syntax-check)
 2. [Host tests](#host-tests)
 3. [SSH server against real clients](#ssh-server-against-real-clients)
+4. [iPerf endpoint against iperf 2](#iperf-endpoint-against-iperf-2)
 
-Three checks run without a board, from the repository root:
+Four checks run without a board, from the repository root:
 
 ```sh
 test/syntax_check.sh ~/pico-sdk     # clang, Cortex-M0+ and Cortex-M33, -Wall -Wextra
 test/host/run.sh ~/pico-sdk         # PC build with a simulated controller
 sudo test/sshd/run.sh ~/pico-sdk    # the SSH server against real SSH clients
+sudo test/iperf/run.sh              # ncm_iperf's endpoint against iperf 2
 ```
 
 `syntax_check.sh` checks the telnet console, the SSH client and server and
 the network examples against the headers in `lib_pico_ipv4/`; the SSH
-sources also need the SDK's mbedTLS submodule. `test/sshd` carries a copy
-of lib_pico_ipv4's host-test async context (`async_context_fake.c` and
-its headers).
+sources also need the SDK's mbedTLS submodule. `test/sshd` carries
+lib_pico_ipv4's host-test async context (`async_context_fake.c` and its
+headers); `test/iperf` uses the same files.
 
-The IP stack's own test suites are not carried in
-[lib_pico_ipv4/](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/lib_pico_ipv4). This repository's
-host tests cover the USB layer, the telnet console's helpers and
-`ncm_http`'s HTTP logic.
+The host tests cover the USB layer, the telnet console's helpers and
+`ncm_http`'s HTTP logic. The IP stack's own host test suite, which its
+conformance documents cite, is not part of this repository; `test/sshd`
+and `test/iperf` run the stack's core and TCP against real clients.
 
 The host tests use the default compile-time options, except
 `PICO_USB_MSC_RECONNECT_MS=1000`, and build once; test other non-default
@@ -158,3 +160,21 @@ failure). All 20 checks pass against OpenSSH.
 Not covered there: the flash storage (`sshd_storage_flash.c`), the stdio
 binding, the console lock between cores, and the time the elliptic-curve
 operations take on the chips.
+
+## iPerf endpoint against iperf 2
+
+`test/iperf/run.sh` builds `examples/ncm_iperf/iperf.c` with lib_pico_ipv4's
+core and TCP for the PC and runs it on a TAP interface (192.168.78.2),
+on the same async context as `test/sshd`. The real `iperf` (version 2)
+then runs tests against it. Needs root, iproute2, `iperf` and `nc`.
+
+It checks: a test host to device, with nothing sent back unasked; `-r`
+and `-d`, the device's test back to the host in turn and at the same
+time; `-n 300K -r`, the same byte count sent back; a test back to a host
+that is not listening, reported as not connected; and a link that takes
+one frame per pass with an eight-segment send buffer, where frames are
+refused and none is retransmitted, in one direction and in both.
+AddressSanitizer and UBSan clean. All 18 checks pass.
+
+The rates it prints are the PC's, not a board's. Not covered: the client
+mode (`iperf_client_start()`), the console and the USB link.
