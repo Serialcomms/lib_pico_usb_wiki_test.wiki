@@ -143,7 +143,7 @@ dropped. `examples/ncm_raw` answers ARP and ping by hand with this API.
 
 ## 5. TCP/IP on the device
 
-The IP stack is [lib_pico_ipv4](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/lib_pico_ipv4),
+The IP stack is [lib_pico_ipv4](https://github.com/Serialcomms/lib_pico_usb_rc1/blob/main/lib_pico_ipv4),
 whose sources are in `lib_pico_ipv4/` beside `lib_pico_usb/`.
 `lib_pico_usb/CMakeLists.txt` adds it when `pico_ipv4` is not already a
 target, so its targets are available after `add_subdirectory(lib_pico_usb)`:

@@ -37,7 +37,7 @@ rest and are the figures to use.
 
 ## Method
 
-[`tools/map_footprint.py`](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/lib_pico_ipv4/tools/map_footprint.py) totals section sizes per
+[`tools/map_footprint.py`](https://github.com/Serialcomms/lib_pico_usb_rc1/blob/main/lib_pico_ipv4/tools/map_footprint.py) totals section sizes per
 object file from the linker map and groups the objects by module.
 
 - Flash: everything placed at 0x10000000 upward, plus the load image of `.data`.

@@ -13,7 +13,7 @@ Windows 10 and Ubuntu hosts, and the HTTP example against macOS too. Sections be
   CDC/NCM USB Ethernet and mass storage. A composite device is two or
   three `*_init()` calls.
 * Optional IPv4 over the network class:
-  [lib_pico_ipv4](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/lib_pico_ipv4), whose
+  [lib_pico_ipv4](https://github.com/Serialcomms/lib_pico_usb_rc1/blob/main/lib_pico_ipv4), whose
   sources are in `lib_pico_ipv4/`, with TCP, a DHCP client so the
   host's network configures the device, DNS, SNTP and mDNS. It runs in an
   SDK async context, so there is nothing to poll, and the application can
@@ -344,7 +344,7 @@ unaffected.
 <details>
 <summary><b>Licence</b></summary>
 
-BSD-3-Clause, see [LICENSE](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/LICENSE). No TinyUSB code is used; the stack is
+BSD-3-Clause, see [LICENSE](https://github.com/Serialcomms/lib_pico_usb_rc1/blob/main/LICENSE). No TinyUSB code is used; the stack is
 written from the RP2040 / RP2350 datasheets and the USB, CDC, HID, NCM and
 mass storage (BOT, SPC, SBC) specifications.
 

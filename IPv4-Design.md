@@ -629,7 +629,7 @@ and DNS over TCP, an NTP clock discipline, mDNS queries, service discovery
 ## lib_pico_usb
 
 lib_pico_usb is part of the same repository, in
-[`../../lib_pico_usb/`](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/lib_pico_usb), and is maintained with this
+[`../../lib_pico_usb/`](https://github.com/Serialcomms/lib_pico_usb_rc1/blob/main/lib_pico_usb), and is maintained with this
 stack rather than copied from elsewhere. `pico_ipv4_usb_ncm`
 (`usb_ncm/ipv4_usb_ncm.c`) binds the stack to its CDC-NCM driver; how the
 two meet is described from the USB side in

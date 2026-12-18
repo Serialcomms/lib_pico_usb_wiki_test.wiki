@@ -9,7 +9,7 @@ Contents:
 7. [Licence](#licence)
 
 A bespoke IPv4 network stack for the RP2040 and RP2350, written for
-[lib_pico_usb](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/lib_pico_usb)'s CDC-NCM
+[lib_pico_usb](https://github.com/Serialcomms/lib_pico_usb_rc1/blob/main/lib_pico_usb)'s CDC-NCM
 USB Ethernet and for light traffic use, e.g. console, simple web page etc. 
 
 The design, RFC conformance and other documents are listed in

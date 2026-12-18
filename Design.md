@@ -438,7 +438,7 @@ recorded.
 
 ## CDC/NCM with lib_pico_ipv4
 
-The IP stack is [lib_pico_ipv4](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/lib_pico_ipv4),
+The IP stack is [lib_pico_ipv4](https://github.com/Serialcomms/lib_pico_usb_rc1/blob/main/lib_pico_ipv4),
 in `lib_pico_ipv4/` beside this library, and its `pico_ipv4_usb_ncm`
 target binds it to this library's NCM driver: the device gets its own IP
 address, answers ARP and ping for it, and an application can listen on or
