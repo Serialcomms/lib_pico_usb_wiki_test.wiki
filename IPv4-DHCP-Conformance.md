@@ -6,7 +6,7 @@ Contents:
 4. [RFC 5227, as far as DHCP uses it](#rfc-5227-as-far-as-dhcp-uses-it)
 5. [Tests](#tests)
 
-The DHCP client (`lib_pico_ipv4/dhcp/ipv4_dhcp.c`, `ipv4_dhcp_message.c`)
+The DHCP client (`dhcp/ipv4_dhcp.c`, `dhcp/ipv4_dhcp_message.c`)
 checked clause by clause against RFC 2131, with the options of RFC 2132, the
 BOOTP rules it inherits (RFC 951, RFC 1542), and the ARP use of RFC 5227 that
 RFC 2131's address check implies. Client role only: by project rule a USB

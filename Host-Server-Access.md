@@ -63,13 +63,13 @@ so the packets arrive and die there. Adding routes to a NAT does not turn it
 into a router.
 
 **Forward a port on the host.** The device stays behind the NAT and the host
-publishes one port of it. On Linux, with the device at `192.168.7.2` and the
-uplink `wlan0`:
+publishes one port of it. On Linux, with the device at `10.42.0.123` (shared
+mode; use the address the device reports) and the uplink `wlan0`:
 
 ```sh
 sudo iptables -t nat -A PREROUTING -i wlan0 -p tcp --dport 8080 \
-    -j DNAT --to-destination 192.168.7.2:80
-sudo iptables -A FORWARD -p tcp -d 192.168.7.2 --dport 80 -j ACCEPT
+    -j DNAT --to-destination 10.42.0.123:80
+sudo iptables -A FORWARD -p tcp -d 10.42.0.123 --dport 80 -j ACCEPT
 ```
 
 and the page is then at `http://<the host's own address>:8080/`.
@@ -145,8 +145,7 @@ it is honoured is the router's business.
 That is the arrangement a device serving a page really wants, and it is also
 the one that can upset a network that was not expecting a new machine on it.
 **Read `HOST_SETUP.md`, *Managed and corporate networks* before bridging a work machine**, and note that
-the bridged arrangement has not been tested on a real host, only against a
-fake DHCP server in the test harness.
+the bridged arrangement has not been tested on a real host.
 
 ### Which port
 
@@ -157,7 +156,7 @@ untouched. `cmake -DHTTP_PORT=8080` if some host-side arrangement needs
 another, in which case the URL carries it.
 
 
-### 14.4 iPerf, and the one trap worth naming twice
+### iPerf, and the one trap worth naming twice
 
 `ncm_iperf` listens on **TCP 5001**, which is iPerf 2's default. The same
 reasoning as above applies to reaching it: with ICS the host can, nothing

@@ -41,7 +41,7 @@ The same from the command line, for a headless host or a script:
 
 ```sh
 nmcli connection add type ethernet ifname enx001122334455 con-name pico \
-      ipv4.method shared ipv6.method ignore
+      ipv4.method shared ipv6.method disabled
 nmcli connection up pico
 ```
 
@@ -49,12 +49,12 @@ Replace `enx...` with the Pico's interface; `ip link` shows it, and it is
 the one that appeared when the board was plugged in. `ipv4.method shared` is
 the whole thing: NetworkManager puts an address on the interface, runs
 `dnsmasq` on it for DHCP and DNS, and sets up the NAT rules. `ipv6.method
-ignore` keeps the link IPv4-only, matching what the device accepts - see
+disabled` keeps the link IPv4-only, matching what the device accepts - see
 `HOST_SETUP.md`, *IPv6*. Check with
 `nmcli connection show pico | grep ipv4.method` and
 `ip addr show enx001122334455`.
 
-`ipv6.method ignore` is **IPv6 → Disable** on the next tab:
+`ipv6.method disabled` is **IPv6 → Disable** on the next tab:
 
 ![The IPv6 tab, set to Disable](Ubuntu_network_ipv6.png)
 
@@ -78,7 +78,8 @@ to put in a script or a udev rule.
 
 Note the subnet: shared mode uses **10.42.0.x** with the host on
 `10.42.0.1`, not the `192.168.137.x` Windows ICS picks. The device's address
-and the `ncm_http` URL both differ from the Windows instructions above.
+and the `ncm_http` URL both differ from the Windows instructions in
+`HOST_WINDOWS.md`.
 
 By hand, without NetworkManager, the same thing is:
 

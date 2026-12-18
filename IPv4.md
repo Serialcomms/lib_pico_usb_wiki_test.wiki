@@ -80,7 +80,7 @@ OpenOCD 0.12.0+dev.
 
 ### ncm_webpage
 
-lib_pico_usb's `ncm_http` example with lwIP replaced by this stack: one HTML
+The page of `examples/ncm_http` without its console: one HTML
 page at `http://pico-ipv4.local/`, reloading every 5 s, with sections for
 the clock, the board, the network and the counters. Address by DHCP, or
 fixed with `-DDEVICE_IP`.
@@ -88,17 +88,17 @@ fixed with `-DDEVICE_IP`.
 Current Windows 10 and 11 resolve `.local` names by mDNS; Linux needs
 `avahi-daemon`, or systemd-resolved with mDNS enabled on the interface.
 
-| | lib_pico_usb `ncm_http` | `ncm_webpage` |
+| | `ncm_http` | `ncm_webpage` |
 |---|---|---|
-| Main loop | polls lwIP | empty; all work is in the async context |
-| Clock | always-on timer set by lwIP SNTP | always-on timer set by `pico_ipv4_sntp`, hourly |
-| Time zone | C library | UTC only |
+| Main loop | polls the console | empty; all work is in the async context |
+| Clock | always-on timer set by `pico_ipv4_sntp` | the same, hourly |
+| Time zone | C library, if one is set | UTC only |
 | mDNS name taken | tries `name-2` ... | the same |
 | Console (USB serial, telnet, SSH) | yes | none |
 
 `http_server.c` (request parsing, routing, response buffer, connection
 slots) is the original's, unchanged in behaviour. `http_tcp.c` carries it on
-`pico_ipv4_tcp` and is covered by the host tests. Other options:
+`pico_ipv4_tcp` and was covered by the stack's own host test suite, not in this repository. Other options:
 `-DHTTP_PORT`, `-DHTTP_REFRESH_SECONDS`, `-DHTTP_MAX_CONNECTIONS`,
 `-DHTTP_BODY_MAX`, `-DHTTP_TEMPERATURE=0`.
 
@@ -116,7 +116,7 @@ and its clients together.
 
 ```sh
 nc pico-ipv4.local 7                              # TCP echo, two clients at once
-echo -n example.com | nc -u -w 8 pico-ipv4.local 9000   # "example.com is 93.184.x.x"
+echo -n example.com | nc -u -w 8 pico-ipv4.local 9000   # "example.com is <its address>"
 ```
 
 The UDP service runs on core 1 and calls `getaddrinfo()`; it is left out
@@ -274,7 +274,7 @@ stack takes the link as down in two cases, and as up when the case ends:
 With nothing arriving, the gateway is sent an ARP request every 6 s.
 `PICO_IPV4_LINK_STALL_MS`, `PICO_IPV4_LINK_KEEPALIVE_MS` and
 `PICO_IPV4_LINK_KEEPALIVE_MISSES` set the times; the second case needs a
-gateway address. `docs/DESIGN.md`, Link watch.
+gateway address. [DESIGN.md](IPv4-Design#link-watch), *Link watch*.
 
 ## C standard
 
@@ -286,10 +286,12 @@ RP2040, SDK 2.3.1, Release, USB on core 0:
 
 | Image | Flash | RAM |
 |---|---|---|
-| `ncm_webpage` (3 HTTP slots of 4 KB, always-on timer, ADC) | 100 KB | 46 KB |
-| `ncm_sockets` (4 sockets, 3 connections, mDNS, DNS) | 81 KB | 42 KB |
+| `ncm_webpage` (3 HTTP slots of 4 KB, always-on timer, ADC) | 101 KB | 46 KB |
+| `ncm_sockets` (4 sockets, 3 connections, mDNS, DNS) | 82 KB | 42 KB |
 
-The link watch is about 1 KB of that flash and 80 bytes of the RAM.
+The link watch is 524 bytes of that flash. These are the linker's totals,
+which include the stack and heap reservations; [LWIP_COMPARISON.md](IPv4-lwIP-Comparison)
+breaks the same `ncm_webpage` image down by module without them.
 
 3.0 KB of the RAM is the stack's two frame buffers; each TCP connection is
 a further 3.0 KB.

@@ -5,7 +5,7 @@ Contents:
 3. [What a caller must do](#what-a-caller-must-do)
 4. [Tests](#tests)
 
-The SNTP client (`lib_pico_ipv4/sntp/ipv4_sntp.c`) and the time code of the
+The SNTP client (`sntp/ipv4_sntp.c`) and the time code of the
 `ncm_http` and `ncm_webpage` examples, checked clause by clause.
 
 RFC 5905 (NTPv4, Proposed Standard) obsoletes RFC 4330 (SNTPv4,

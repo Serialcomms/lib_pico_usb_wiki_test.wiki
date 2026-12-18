@@ -1,8 +1,8 @@
 A small, readable USB and IPv4 device stack for the Raspberry Pi RP2040 and RP2350,
 written for the Pico C SDK as a replacement for TinyUSB and lwIP in C projects.
 
-USB core, CDC, HID, NCM and mass storage are tested on hardware
-against Windows 10, Ubuntu and macOS hosts. Sections below expand on tap.
+USB core, CDC, HID, NCM and mass storage are tested on hardware against
+Windows 10 and Ubuntu hosts, and the HTTP example against macOS too. Sections below expand on tap.
 
 <details>
 <summary><b>Features</b></summary>
@@ -48,7 +48,7 @@ against Windows 10, Ubuntu and macOS hosts. Sections below expand on tap.
 | Telnet and raw TCP console (`pico_usb_ncm_telnet`) | `ncm_http` on hardware | Ubuntu (Tiny 2350) |
 | SSH client (`pico_usb_ncm_ssh`) | `ssh_client` on RP2040 and RP2350 against OpenSSH | Ubuntu (Tiny 2350) |
 | Web page (`ncm_webpage`) | | Ubuntu (Tiny 2350) |
-| Sockets (`ncm_sockets`) | | Ubuntu (Tiny 2350), in lib_pico_ipv4 |
+| Sockets (`ncm_sockets`) | | Ubuntu (Tiny 2350), during the stack's development |
 | Throughput (`ncm_iperf`) | | 7110 kbit/s to the device, 7910 from it, with the stack's simpler iPerf endpoint during its development (Tiny 2350); this repository's example not yet measured |
 | SSH console server (`pico_usb_ncm_sshd`) | OpenSSH against the server on a PC (`test/sshd`, TAP interface) | not yet on hardware |
 
@@ -307,9 +307,9 @@ lib_pico_usb/
 examples/               cdc_serial, hid_joystick, ncm_raw, ncm_ntp, ncm_http, ncm_iperf, ssh_client, ssh_server,
                         msc_flash, ncm_webpage, ncm_sockets, msc_disk; common/ holds the LED code of
                         ncm_webpage and ncm_sockets
-test/                   syntax_check.sh, the host test suite, the SSH server harness
+test/                   syntax_check.sh, the host test suite, the SSH server and iPerf harnesses
 docs/                   see Documentation above
-lib_pico_ipv4/          the IPv4 stack's sources, from lib_pico_ipv4, and its docs/
+lib_pico_ipv4/          the IPv4 stack: sources and docs/
 ```
 
 </details>

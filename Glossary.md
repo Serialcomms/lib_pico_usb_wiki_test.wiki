@@ -127,7 +127,6 @@ Abbreviations and terms used across this project's documents.
 | Login grace time | How long a connection may take to log in before the server drops it |
 | mbedTLS | The cryptography and TLS library included in the Pico SDK |
 | P-256, nistp256 | The NIST elliptic curve secp256r1 |
-| Pty | Pseudo-terminal: what an SSH client asks for to run an interactive session |
 | Rekeying | A fresh key exchange during a session; not supported by the client or the server |
 | SFTP, SCP | File transfer over SSH; not supported by the client or the server |
 | SHA-256 | Secure Hash Algorithm with a 256-bit output |

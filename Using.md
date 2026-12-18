@@ -152,7 +152,8 @@ target, so its targets are available after `add_subdirectory(lib_pico_usb)`:
 others. `-DPICO_USB_IPV4_PATH=...` uses a copy elsewhere (the folder holding its
 `CMakeLists.txt`).
 
-With a fixed address, as `ssh_client` uses:
+With a fixed address, as `ssh_client` uses (the host's adapter set by hand
+to 192.168.137.1):
 
 ```c
 #include "ipv4_usb_ncm.h"
@@ -160,9 +161,9 @@ With a fixed address, as `ssh_client` uses:
 static usb_ncm_t net;
 
 static const ipv4_config_t ip_config = {
-    .address = IPV4_ADDRESS(192, 168, 7, 2),
+    .address = IPV4_ADDRESS(192, 168, 137, 2),
     .netmask = IPV4_ADDRESS(255, 255, 255, 0),
-    .gateway = IPV4_ADDRESS(192, 168, 7, 1),
+    .gateway = IPV4_ADDRESS(192, 168, 137, 1),
 };
 
 usb_ncm_init(&net, NULL);
@@ -170,8 +171,8 @@ ipv4_usb_ncm_init(&net, &ip_config);    // takes the NCM callbacks
 usb_device_init(&config);
 ```
 
-For a lease from the host's network, as `ncm_ntp`, `ncm_http`, `ncm_iperf`
-and `ssh_server` do, leave the addresses zero and start the DHCP client
+For a lease from the host's network, as `ncm_ntp`, `ncm_http`, `ncm_iperf`,
+`ncm_webpage`, `ncm_sockets` and `ssh_server` do, leave the addresses zero and start the DHCP client
 (`pico_ipv4_dhcp`) after `ipv4_usb_ncm_init()`:
 
 ```c
@@ -384,8 +385,8 @@ inserts a delay standing in for slow setup.
 
 `pico_usb_ncm_telnet` gives `printf` and `getchar` a TCP connection in place
 of a USB serial port, so the device can be a plain network adapter with no
-CDC interface. Both modes were tested on hardware with `ncm_http` on the
-previous TCP stack; not yet on lib_pico_ipv4.
+CDC interface. Both modes are tested on hardware with `ncm_http`, on
+lib_pico_ipv4 on Ubuntu (Tiny 2350).
 
 ```c
 #include "usb_ncm_telnet.h"
@@ -705,7 +706,7 @@ usb_device_init(&device_config);
   * **Eject** in the Linux Files sidebar unmounts the disk and ejects the
     medium (`detected capacity change from N to 0`). USB stays connected
     and the serial port keeps working. `usb_msc_insert()` puts the disk
-    back (the `i` key in `flash_files`).
+    back (the `i` key in `msc_flash`).
   * **Power Off** is udisks' power-off: SYNCHRONIZE CACHE, START STOP
     UNIT, then a write to the device's sysfs `remove`. The kernel then
     disables the hub port, which takes the whole device off the host,

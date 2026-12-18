@@ -27,7 +27,9 @@ board web page over USB CDC-NCM.
 | Page buffer | 3584 bytes per connection | 4096 bytes per connection |
 
 Both: pico-sdk 2.3.1, `CMAKE_BUILD_TYPE=Release`, USB on core 0, boards `pico`
-(RP2040) and `pico2` (RP2350, Arm).
+(RP2040) and `pico2` (RP2350, Arm). This stack's figures were re-measured in
+December 2026, with the link watch included; the lwIP figures are from the
+last lwIP build.
 
 The applications differ (console, clock code, page buffer), so the whole-image
 figures overstate the gap. The per-module tables separate the stack from the
@@ -54,8 +56,8 @@ python3 lib_pico_ipv4/tools/map_footprint.py --files build/ncm_webpage.elf.map
 
 | | lwIP flash | lwIP RAM | This stack flash | This stack RAM |
 |---|---|---|---|---|
-| RP2040 | 155,598 | 85,096 | 96,247 | 44,819 |
-| RP2350 | 142,526 | 85,017 | 69,433 | 42,772 |
+| RP2040 | 155,598 | 85,096 | 103,139 | 45,016 |
+| RP2350 | 142,526 | 85,017 | 75,729 | 42,969 |
 
 ## IP stack only
 
@@ -63,18 +65,19 @@ Bytes of flash / bytes of static RAM.
 
 | Module | lwIP RP2040 | lwIP RP2350 | This stack RP2040 | This stack RP2350 |
 |---|---|---|---|---|
-| TCP | 17,858 / 85 | 16,122 / 85 | 6,736 / 12,304 | 6,300 / 12,304 |
-| IPv4, ARP, ICMP, IGMP, Ethernet | 10,329 / 151 | 9,609 / 151 | 7,632 / 3,546 | 7,096 / 3,546 |
+| TCP | 17,858 / 85 | 16,122 / 85 | 9,128 / 12,368 | 8,296 / 12,368 |
+| IPv4, ARP, ICMP, IGMP, Ethernet | 10,329 / 151 | 9,609 / 151 | 8,880 / 3,650 | 8,384 / 3,650 |
 | UDP | 2,613 / 6 | 2,469 / 6 | 1,068 / 72 | 1,048 / 72 |
-| DHCP client | 7,338 / 69 | 7,462 / 69 | 3,723 / 152 | 3,436 / 152 |
-| DNS client | 3,808 / 1,162 | 3,564 / 1,162 | 1,864 / 252 | 1,684 / 252 |
-| SNTP client | 1,337 / 47 | 1,381 / 47 | 1,104 / 76 | 940 / 76 |
-| mDNS responder | 16,532 / 876 | 15,384 / 876 | 4,363 / 220 | 3,999 / 220 |
+| DHCP client | 7,338 / 69 | 7,462 / 69 | 4,722 / 160 | 4,548 / 160 |
+| DNS client | 3,808 / 1,162 | 3,564 / 1,162 | 1,848 / 252 | 1,676 / 252 |
+| SNTP client | 1,337 / 47 | 1,381 / 47 | 1,336 / 76 | 1,108 / 76 |
+| mDNS responder | 16,532 / 876 | 15,384 / 876 | 4,463 / 220 | 4,187 / 220 |
+| Link watch | none | none | 524 / 0 | 472 / 0 |
 | Buffers, pools, timers, netif | 6,758 / 44,365 | 6,414 / 44,365 | in the rows above | |
-| NCM binding | 1,284 / 3,182 | 1,148 / 3,182 | 156 / 0 | 136 / 0 |
-| **Stack total** | **67,857 / 49,943** | **63,553 / 49,943** | **26,646 / 16,622** | **24,639 / 16,622** |
+| NCM binding | 1,284 / 3,182 | 1,148 / 3,182 | 300 / 5 | 280 / 5 |
+| **Stack total** | **67,857 / 49,943** | **63,553 / 49,943** | **32,269 / 16,803** | **29,999 / 16,803** |
 
-This stack is 39% of lwIP's flash and 33% of its static RAM as configured.
+This stack is 48% of lwIP's flash and 34% of its static RAM as configured.
 
 The DNS row for this stack includes `ipv4_dns_message.c`, which mDNS also uses.
 lwIP's DHCP row includes `acd.c` (address conflict detection, 872 bytes).
@@ -97,10 +100,10 @@ This stack has no pools and no heap; each module owns fixed storage:
 
 | This stack | bytes |
 |---|---|
-| TCP: 4 connections, each a 2920-byte send buffer and its state | 12,304 |
-| Stack: one receive frame and one transmit frame | 3,260 |
-| ARP, multicast, IP, context | 286 |
-| DNS, DHCP, mDNS, UDP, SNTP | 772 |
+| TCP: 4 connections, each a 2920-byte send buffer and its state | 12,368 |
+| Stack: one receive frame, one transmit frame and its state | 3,352 |
+| ARP, multicast, IP, ICMP, context | 298 |
+| DNS, DHCP, mDNS, UDP, SNTP, NCM binding | 785 |
 
 lwIP's 44 KB is a configuration choice of the lwIP image (`http_lwipopts.h`),
 not a floor. A smaller `PBUF_POOL_SIZE` and `MEM_SIZE` would work for this
@@ -116,9 +119,9 @@ socket (`PICO_IPV4_SOCKET_RECEIVE_BUFFER`), which is not in these images.
 
 | Module | lwIP RP2040 | lwIP RP2350 | This stack RP2040 | This stack RP2350 |
 |---|---|---|---|---|
-| Application | 19,354 / 27,386 | 18,850 / 27,386 | 10,994 / 20,173 | 10,691 / 20,173 |
-| USB device stack | 19,662 / 3,213 | 17,830 / 3,209 | 15,838 / 3,140 | 14,250 / 3,136 |
-| Pico SDK | 20,939 / 2,278 | 15,235 / 1,259 | 22,952 / 2,640 | 17,500 / 1,853 |
+| Application | 19,354 / 27,386 | 18,850 / 27,386 | 11,273 / 20,185 | 11,101 / 20,185 |
+| USB device stack | 19,662 / 3,213 | 17,830 / 3,209 | 16,574 / 3,144 | 14,778 / 3,140 |
+| Pico SDK | 20,939 / 2,278 | 15,235 / 1,259 | 23,206 / 2,640 | 17,499 / 1,853 |
 | C library and compiler support | 27,642 / 2,228 | 27,002 / 3,204 | 19,641 / 2,228 | 2,272 / 980 |
 
 - Application: the lwIP image's `main.c` holds the console, its history buffer
@@ -137,8 +140,8 @@ Lines of C, comments included, in the files linked into each image.
 |---|---|---|
 | lwIP 2.2.1 (core, IPv4, mDNS, SNTP) | 27 | 29,494 |
 | lwIP NCM glue (`usb_ncm_lwip.c`) | 1 | 674 |
-| This stack, without sockets | 19 | 6,034 |
-| This stack, sockets layer | 5 | 1,726 |
+| This stack, without sockets | 20 | 7,302 |
+| This stack, sockets layer | 6 | 2,118 |
 
 lwIP's files carry IPv6 and other disabled options behind `#if`, so its line
 count is larger than what is compiled.
@@ -166,7 +169,7 @@ count is larger than what is compiled.
 - More than one network interface.
 - `LWIP_STATS` counters; this stack has its own counters, shown on the page.
 
-See `docs/DESIGN.md` and `docs/RFCS.md` for the full list of omissions.
+See [DESIGN.md](IPv4-Design) and [RFCS.md](IPv4-RFCs) for the full list of omissions.
 
 ## Not measured
 

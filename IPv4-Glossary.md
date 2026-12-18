@@ -201,6 +201,9 @@ Abbreviations and terms used in this project's code and documents.
 
 ## Testing
 
+Terms from the stack's own host test suite, which is not in this repository;
+`async_context_fake.c` is also kept in `test/sshd`.
+
 | Term | Meaning |
 |---|---|
 | ASan, UBSan | Compiler sanitizers for memory errors and undefined behaviour; on in the host tests |

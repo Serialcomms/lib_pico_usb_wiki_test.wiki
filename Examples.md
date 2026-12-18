@@ -150,7 +150,8 @@ console at boot, without echo; it is not in the firmware.
 * **One connection per boot.** After a close or failure, reset the board.
 
 Tested on RP2040 and RP2350 against OpenSSH: exec, a 5000-line command,
-wrong password refused, and an interactive shell.
+wrong password refused, and an interactive shell. Re-tested on
+lib_pico_ipv4 on Ubuntu (Tiny 2350).
 
 ## 8. ssh_server
 

@@ -59,8 +59,9 @@ router's client list, say. It is the one arrangement that can go wrong for
 other people.
 
 Both arrangements want the device to be a DHCP client
-(`ipv4_dhcp_start()`), which is what `ncm_ntp`, `ncm_http`, `ncm_iperf` and
-`ssh_server` do, and the only case this document covers. A static address
+(`ipv4_dhcp_start()`), which is what `ncm_ntp`, `ncm_http`, `ncm_iperf`,
+`ncm_webpage`, `ncm_sockets` and `ssh_server` do, and the only case this
+document covers. A static address
 (`ipv4_config_t.address`, as `ssh_client` uses) needs the host's adapter set
 by hand to the same subnet.
 
@@ -86,9 +87,7 @@ switches, and all designed to treat exactly this as an attack:
   until an administrator re-enables it by hand.
 * **DHCP snooping.** The switch knows which ports may carry DHCP server
   traffic. A device answering DHCP on a port that may not gets the port shut.
-  This is why the DHCP server in this library stands down the moment it sees
-  traffic that is not ours, and why `examples/ncm_ntp` has no server in it at
-  all - but a misconfigured build is still a way to trip it.
+  The device never serves DHCP (section 1), so it cannot trip this.
 * **Dynamic ARP Inspection.** Unexpected ARP from an unexpected address is
   dropped and logged, and the log has your port number in it.
 
@@ -127,7 +126,7 @@ Wi-Fi.
 Wi-Fi association is between one station and the access point, and frames
 from a second MAC address behind that station are not part of the bargain.
 Some drivers and some access points tolerate it, many do not, and the Windows
-bridging reports above cluster on precisely this case. A Wi-Fi card
+bridging reports (`HOST_WINDOWS.md`, *Bridging*) cluster on precisely this case. A Wi-Fi card
 advertising that it can be bridged is reporting a capability of the driver,
 not a promise about the access point.
 
@@ -146,8 +145,7 @@ carries a continuous background of router advertisements and neighbour
 discovery multicast, all of which arrives over USB to be thrown away. It is
 wasted bandwidth on a link that has little to spare.
 
-**This is not only a bridged-link problem**, which is what this section first
-claimed. Measured on Windows 10 with Internet Connection Sharing on
+**This is not only a bridged-link problem.** Measured on Windows 10 with Internet Connection Sharing on
 25 November 2026: 48 IPv6 frames discarded out of 126 received, inside the
 first minute. Over a third of everything the device read off the wire was
 IPv6 it had no use for, on the arrangement that was supposed to shield it
@@ -168,7 +166,7 @@ at the source. This does not affect the host's own IPv6 on its real adapter.
 * **Windows:** `ncpa.cpl` → the Pico's interface → Properties → clear
   **Internet Protocol Version 6 (TCP/IPv6)**.
 * **Linux:** `nmcli connection modify pico ipv6.method disabled`, which the
-  NAT recipe above already does with `ipv6.method ignore`.
+  NAT recipe in `HOST_LINUX.md`, *NAT*, already does.
 * **macOS:** System Settings → Network → the interface → Details → TCP/IP →
   **Configure IPv6: Off**.
 
@@ -186,7 +184,7 @@ link              up
 address           192.168.137.84/24 gateway 192.168.137.1 dns 192.168.137.1
 last frame in     12s ago
 longest gap       301s, no silence warning (set QUIET_WARN_MS above that)
-sntp              running, 1 updates, 0 skipped
+sntp              2 requests, 1 updates, 0 skipped
 last ntp update   14:02:11 (182s ago)
 clock             GMT Wed 25 Nov 2026 14:05:13
 ```
@@ -200,9 +198,8 @@ The stages in order, and what a stall at each one means:
 | `Pico IP <address>` with no `Last NTP Update` beside it | DNS or UDP 123 outbound is blocked, or the NTP server is unreachable. See below. |
 | `Pico IP <address>, clock running, Last NTP Update HH:MM:SS` | nothing. Done. |
 
-An address starting `169.254` means the device gave up and self-assigned.
-That is a DHCP failure, not a success - the same symptom a Windows host shows
-when it cannot find a DHCP server.
+The device has no `169.254` fallback: with no DHCP answer it stays at
+*asking for an address* and keeps asking.
 
 From the host, with the device addressed, `ping` its address and `arp -a`
 should show its MAC - the one printed in the banner, derived from the board's
@@ -221,7 +218,7 @@ In order, because each step rules out everything below it:
 2. **Is the link up?** The `link` counter and the LED both say. The host
    enables the data interface; until it does, the device can send nothing.
 
-3. **Did a DHCP offer arrive?** `Esc` then `s` - an address of `0.0.0.0` with
+3. **Did a DHCP offer arrive?** `Esc` then `s` - an `address` of `none` with
    the link up for more than 20 seconds means no server answered. Check the
    host setup took effect: on Windows, that the shared-to adapter really is
    `192.168.137.1`; on Linux, that the interface has an address and `dnsmasq`
@@ -279,7 +276,8 @@ else on that screen is a report about the network.
 * **Linux bridge:** the `nmcli connection delete` in `HOST_LINUX.md`, *Bridging*.
 * **macOS:** System Settings → General → Sharing → Internet Sharing off.
 * **IPv6:** re-tick it on the adapter if it was turned off.
-* **Windows registry:** `reg import` of the backup, as above.
+* **Windows registry:** `reg import` of the backup, as in `HOST_WINDOWS.md`,
+  *Recovering the machine*.
 
 Unplugging the Pico undoes nothing on the host. The host-side configuration
 stays until it is removed, which matters on a laptop that goes to the office

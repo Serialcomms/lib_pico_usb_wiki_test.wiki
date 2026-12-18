@@ -16,9 +16,9 @@ sudo test/iperf/run.sh              # ncm_iperf's endpoint against iperf 2
 
 `syntax_check.sh` checks the telnet console, the SSH client and server and
 the network examples against the headers in `lib_pico_ipv4/`; the SSH
-sources also need the SDK's mbedTLS submodule. `test/sshd` carries
-lib_pico_ipv4's host-test async context (`async_context_fake.c` and its
-headers); `test/iperf` uses the same files.
+sources also need the SDK's mbedTLS submodule. `test/sshd` carries a
+host-test async context (`async_context_fake.c` and its headers), taken
+from lib_pico_ipv4's own test suite; `test/iperf` uses the same files.
 
 The host tests cover the USB layer, the telnet console's helpers and
 `ncm_http`'s HTTP logic. The IP stack's own host test suite, which its
@@ -113,8 +113,8 @@ as the host.
 
 Not covered, since the simulator has no TCP peer: `ncm_http`'s TCP side,
 the telnet TCP side (`usb_ncm_telnet.c`) and the SSH client
-(`usb_ncm_ssh.c`). All three were tested on hardware on the previous TCP
-stack and are not yet tested on hardware on lib_pico_ipv4. The SSH server
+(`usb_ncm_ssh.c`). All three are tested on hardware instead, on
+lib_pico_ipv4 on Ubuntu (Tiny 2350). The SSH server
 has its own test, below. Also not covered: the RP2040-E15 workaround (the
 harness builds without `PICO_RP2040`) and the double-buffered OUT resync
 (the simulated controller always fills buffers in turn). On hardware,
@@ -140,7 +140,7 @@ A test never seen to fail is not evidence.
 `test/sshd/run.sh` builds the server's sources, lib_pico_ipv4's core and
 TCP, and mbedTLS (with the library's own `mbedtls_config.h`) for the PC,
 and runs them on a Linux TAP interface (192.168.77.2) in place of the USB
-link. lib_pico_ipv4's host-test async context, moved on by the wall clock,
+link. The host-test async context in `test/sshd`, moved on by the wall clock,
 stands in for the SDK's, and a file for the key's flash sector. OpenSSH's `ssh`, and PuTTY's
 `plink` when installed, then log in for real. Needs root (the TAP
 interface), `expect` and `sshpass`.

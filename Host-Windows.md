@@ -195,10 +195,10 @@ no lease, see the firewall profile in section 3.
 On a cold boot the device is powered 10 to 20 s before Windows enumerates
 it. The device has no enumeration timeout, starts DHCP only on link-up, and
 does not arm the watchdog, so the wait costs nothing. A device showing
-*waiting for the host to bring the interface up* with zero attempts is
-behaving correctly. Climbing attempts mean the host has enumerated it and
-the fault is further along (`HOST_SETUP.md`, *When it does not work*
-step 3).
+*waiting for the host to bring the interface up* is behaving correctly.
+Once it reads *asking for an address* the host has enumerated it and
+enabled the interface, and a fault is further along (`HOST_SETUP.md`,
+*When it does not work* step 3).
 
 ### If you need the Private profile, it does not survive either
 
@@ -242,8 +242,8 @@ version is a new device to Windows:
 cmake -B build -DDEVICE_VERSION=0x0101 ...
 ```
 
-`ncm_ntp`, `ncm_http`, `ncm_iperf`, `ssh_server` and `msc_flash` have this
-as a CMake option.
+`ncm_ntp`, `ncm_http`, `ncm_iperf`, `ssh_server`, `msc_flash` and
+`msc_disk` have this as a CMake option.
 
 **2. Remove the device record.** Administrator prompt, board plugged in:
 

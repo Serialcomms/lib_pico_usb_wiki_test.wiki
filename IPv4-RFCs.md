@@ -26,7 +26,7 @@ Status, obsoletion and STD/BCP numbers are from the RFC Editor's index, December
 | 894 | Transmission of IP Datagrams over Ethernet Networks | Internet Standard (STD 41) | Ethernet II framing, EtherType 0x0800, MTU 1500, zero padding to 46 octets of data | `ipv4_ethernet.c` |
 | 919, 922 | Broadcasting Internet Datagrams (in the Presence of Subnets) | Internet Standard (STD 5) | Limited and subnet broadcast addresses | `ipv4_ip.c` |
 | 950 | Internet Standard Subnetting Procedure | Internet Standard (STD 5) | Netmask, on-link test | `ipv4_ip.c` |
-| 1071 | Computing the Internet Checksum | Informational | Checksum algorithm; its worked example is a test vector | `ipv4_checksum.c` |
+| 1071 | Computing the Internet Checksum | Informational | Checksum algorithm; its worked example is a test vector in the stack's own host test suite, not in this repository | `ipv4_checksum.c` |
 | 1112 | Host Extensions for IP Multicasting | Internet Standard (STD 5) | Group address to Ethernet address mapping, TTL 1, joining and leaving groups (level 2) | `ipv4_ip.c`, `ipv4_multicast.c` |
 | 2236 | Internet Group Management Protocol, Version 2 | Proposed Standard; updated by RFC 9776 | Host side: reports, query response with random delay, suppression, Leave; deviations are below | `ipv4_multicast.c` |
 | 2113 | IP Router Alert Option | Proposed Standard | On every IGMP message sent | `ipv4_ip.c` |
@@ -74,7 +74,6 @@ Status, obsoletion and STD/BCP numbers are from the RFC Editor's index, December
 | 3.2.2.6 | Record Route and Timestamp options in an echo request SHOULD be updated and returned | Reply carries no options | No options are sent |
 | 3.2.2.6 | Echo replies MUST be passed to the ICMP user interface | Dropped | No echo client |
 | 3.3.6 | MUST recognise the zero-host and classful (directed, all-subnets) broadcast forms on input | Only 255.255.255.255 and the subnet's all-ones address | The others are obsolete (RFC 1812 section 4.2.3.1) and are dropped as addressed to another host |
-
 | 4.1.3.2, 4.1.3.3 | UDP MUST pass received IP options and ICMP errors to the application | Neither | As for 3.2.1.8 and 3.2.2.1; a UDP sender here learns nothing from a port unreachable |
 | 4.1.3.4 | An application MAY be able to turn off UDP checksum generation, and to discard datagrams that have none | Always generated; datagrams without one accepted | No caller needs either |
 

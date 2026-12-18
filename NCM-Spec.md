@@ -16,7 +16,8 @@ is never "what does NCM do" but "which of this do we implement, which have we
 declined, and why".
 
 Sections 1 to 5 are the specification. Section 6 is the audit of this library
-against it, and is the part to keep current when the code changes.
+against it, and is the part to keep current when the code changes; section 7
+audits the February 2026 errata.
 
 ---
 
@@ -201,9 +202,8 @@ Four-byte alignment because that is what the Cortex-M cores want for the
 because there is no header this device needs to land at an offset.
 
 The NTB sizes are per-example: 2048 each way in `ncm_ntp`, 4096 in
-`ncm_http` and in `ncm_iperf`. They are the main cost in RAM, and they are
-widely described - here included, until this paragraph was corrected - as
-the main lever on throughput.
+`ncm_http`, and in `ncm_iperf` 8192 in and 4096 out. They are the main cost
+in RAM, and they are widely described as the main lever on throughput.
 
 **That second claim is not yet evidence.** It follows from how NCM works:
 a block too small to hold two frames and their headers cannot aggregate at
@@ -232,8 +232,8 @@ one MTU frame plus its length header is 1,516, and the interrupt packs
 whatever is queued into an NTB - so with a single frame ever queued, a
 single datagram is all a block can carry, whatever `dwNtbInMaxSize` says.
 A device-to-host test refused 6,126 of about 6,134 frames for this reason.
-So this device has been advertising `wNtbOutMaxDatagrams` of 8 and a 4096
-byte block while a 2 KB queue prevented it from filling either.
+So this device could put up to 8 datagrams (`PICO_USB_NCM_MAX_DATAGRAMS_IN`)
+in a 4096 byte IN block while a 2 KB queue prevented it from filling either.
 `examples/ncm_iperf` defaults that queue to 8192 and exposes it as `IPERF_NCM_TX_QUEUE_SIZE`.
 
 **Raising it to five frames gained 5.7% outbound** - 7056 to 7456 kbit/s,
@@ -267,16 +267,11 @@ lever on throughput" - should therefore read: the main lever on transmit,
 once the transmit queue is large enough to fill a block, and not a lever on
 receive at all.
 
-There is a baseline from before that sweep. At 4096 both ways, host to
-device on an Ubuntu host, the link carried **6544 kbit/s - 67% of what a
-full-speed bulk endpoint can carry** - with every TCP segment full, nothing
-retransmitted and nothing dropped. That says
-the remaining third is overhead rather than a fault, but it says nothing
-yet about how much of it this table's figures control. If the number turns
-out not to move across 2048, 4096 and 8192, this section is wrong and
-should be rewritten rather than defended - and the same goes for
-`wNtbOutMaxDatagrams` of 8, which is a number this device advertises and
-has never been shown to use.
+The baseline before that sweep: at 4096 both ways, host to device on an
+Ubuntu host, the link carried **6544 kbit/s - 67% of what a full-speed bulk
+endpoint can carry** - with every TCP segment full, nothing retransmitted
+and nothing dropped. The remaining third is overhead rather than a fault;
+the sweep below shows how little of it the block sizes control.
 
 One thing that sweep cannot measure directly is datagrams per NTB, which is
 the figure that would settle it outright: the NCM driver counts frames and
@@ -293,9 +288,9 @@ and declines the third. On the transmit side five are used, which is why
 longer the only route to the answer.
 
 **A divisor note that cost other projects dearly.** Windows tightened its
-validation of `wNdbIn/OutDivisor` in KB5124008 and now requires **>= 4**.
+validation of `wNdpIn/OutDivisor` in KB5124008 and now requires **>= 4**.
 TinyUSB hardcoded 1 and devices using it fail with Code 10 on a patched
-Windows 11 (TinyUSB issue #3305). This library reports 4 and is unaffected —
+Windows 11 (`hathach/tinyusb` issue 3913; `raspberrypi/pico-sdk` issue 3305). This library reports 4 and is unaffected —
 checked, not assumed. See `docs/DESIGN.md`.
 
 ### 6.4 Where the specification bit us
@@ -324,8 +319,6 @@ work the IP stack already does, on a slower processor than the host's.
 If any of these is ever added, the entry in §6.1 and §6.2 must change in the
 same commit, or this file becomes the kind of documentation that is worse than
 none.
-
----
 
 ---
 

@@ -500,8 +500,8 @@ own loses by it: the window says 5840 whatever room the buffer has, so the
 peer sends data that is then refused, and after the resume it sends it
 again only when its retransmission timer fires, which has been backing off
 meanwhile. Against Linux, a 4096-byte buffer emptied at 900 bytes/s waited
-4.4 s and 11.0 s for the resend (`test/slow_reader/` shows the same
-effect).
+4.4 s and 11.0 s for the resend (a slow-reader test in the stack's own host test suite, not in this repository,
+shows the same effect).
 
 So an application may say how much it can hold. `receive_space` in the
 handlers is the size of its buffer, and is the window from the SYN or
@@ -586,7 +586,7 @@ buffer for each socket and calls that wait.
 | | |
 |---|---|
 | Descriptor | Index into a table of `PICO_IPV4_SOCKETS` |
-| Waiting | The caller releases the context lock and sleeps on the socket's semaphore; the stack's callbacks release it. `sockets/ipv4_sockets_platform.c` is the only SDK-specific part; the host tests replace it with a script of network events |
+| Waiting | The caller releases the context lock and sleeps on the socket's semaphore; the stack's callbacks release it. `sockets/ipv4_sockets_platform.c` is the only SDK-specific part; the stack's own host test suite, not in this repository, replaced it with a script of network events |
 | Stream receive | The TCP `received` callback copies into the socket's ring, and the room in the ring is the connection's receive space: the peer is offered `PICO_IPV4_SOCKET_RECEIVE_BUFFER` and no more, and `recv()` sends the window update. Data from a peer that ignores the window is refused and sent again |
 | Stream send | Copied into the connection's send buffer; a blocking `send()` returns when all of it is queued |
 | Accepting | A connection to a listening port takes a socket as its handshake completes and waits there for `accept()`. A SYN that would exceed the backlog, counting connections still in their handshake, or that finds no socket free, is ignored, as Linux ignores it: the client sends it again after 1 s, 2 s, 4 s ..., and is taken once `accept()` has made room. It is not reset, which a client reports as a refusal. The TCP layer asks through the `accepting` handler before it answers a SYN |
@@ -629,8 +629,9 @@ stack rather than copied from elsewhere. `pico_ipv4_usb_ncm`
 (`usb_ncm/ipv4_usb_ncm.c`) binds the stack to its CDC-NCM driver; how the
 two meet is described from the USB side in
 [docs/DESIGN.md](Design#cdcncm-with-lib_pico_ipv4). The
-device end's MAC address is derived from the host end's as the lwIP glue
-does (locally administered, one bit flipped).
+device end's MAC address is derived from the host end's (locally
+administered, one bit flipped), as the earlier lwIP binding did, so a host's
+ARP cache carries over.
 
 ## Tests
 

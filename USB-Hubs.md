@@ -82,7 +82,7 @@ never got control would not enumerate on a root port either.
    the hub is at fault.
 
 5. Stress test: reboot the device from its console about a dozen times
-   (for example the `r` key in `msc_flash`, `R` in `flash_files`), and replug
+   (for example the `r` key in `msc_flash`), and replug
    it a few times. A suitable hub shows a clean enumeration every time.
 
 ## Hubs tested
@@ -103,7 +103,7 @@ on purpose:
 
 - **Eject from the file manager sidebar.** The host unmounts the disk and
   `dmesg` shows `detected capacity change from N to 0`. USB stays
-  connected and the CDC console keeps working. In `flash_files` the disk
+  connected and the CDC console keeps working. In `msc_flash` the disk
   comes back with `i`.
 - **Power off (udisks).** The host sends SYNCHRONIZE CACHE and then
   START STOP UNIT, and writes to the device's sysfs `remove`. The kernel

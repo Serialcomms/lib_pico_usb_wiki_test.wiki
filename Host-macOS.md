@@ -85,8 +85,8 @@ the February 2026 errata archive carries packet captures of it.
 
 This device declares no offload capability of any kind, so it should never
 be asked to do any of it, and nothing here needs implementing. The responder
-in *Reaching the device by name* above is unrelated: it publishes a name and
-a service record, and answers queries. It accepts no offload and the two
+in *Reaching the device by name* above is unrelated: it answers for a host
+name only, with no service record. It accepts no offload and the two
 mechanisms share nothing but the acronym. But if a
 sleeping Mac and this device interact strangely - connections that should
 have dropped and did not, or a Mac that will not wake when they do - that

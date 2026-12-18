@@ -32,7 +32,7 @@ Contents:
 
 ```
  application        main.c: usb_cdc_init(), usb_hid_init(), usb_ncm_init(),
-                    usb_device_init()
+                    usb_msc_init(), usb_device_init()
  ------------------------------------------------------------------------
  optional, on NCM   lib_pico_ipv4/              IPv4 stack, NCM binding
                                                 (target pico_ipv4_usb_ncm)
@@ -41,7 +41,10 @@ Contents:
                     ssh/, sshd/                 SSH client and console server
                                                 (pico_usb_ncm_ssh, _sshd)
  ------------------------------------------------------------------------
- class drivers      cdc/usb_cdc.c  hid/usb_hid.c  ncm/usb_ncm.c   (usb_class.h)
+ class drivers      cdc/usb_cdc.c  hid/usb_hid.c  ncm/usb_ncm.c  msc/usb_msc.c
+                                                              (usb_class.h)
+ optional           multicore/usb_multicore.c   USB interrupt on core 1
+                                                (target pico_usb_multicore)
  ------------------------------------------------------------------------
  core               usb_device.c      state machine, IRQ dispatch, class registry
                     usb_requests.c    Chapter 9 standard requests, routing to classes
@@ -63,7 +66,8 @@ tests with `test/host/usb_host_mock.c` standing in for the silicon.
 ## Start-up
 
 1. Each class instance registers itself with `usb_class_register()`
-   (called from `usb_cdc_init()` / `usb_hid_init()`).
+   (called from `usb_cdc_init()`, `usb_hid_init()`, `usb_ncm_init()` or
+   `usb_msc_init()`).
 2. `usb_device_init()` builds the descriptors. It walks the class list in
    registration order and asks each instance to write its part of the
    configuration descriptor. While doing that the instance claims
@@ -84,9 +88,10 @@ tests with `test/host/usb_host_mock.c` standing in for the silicon.
 
 ## Interrupt handler
 
-`usb_device_irq_handler()` reads `INTS` once and handles, in order: buffer
+`usb_device_irq_handler()` reads `INTS` once and handles buffer
 completions, SETUP packets, bus reset, suspend, resume, SOF and error
-counters. It finishes by running any work handed over from thread context
+counters, in the order given under *Endpoint 0* below: a bus reset first.
+It finishes by running any work handed over from thread context
 (see below). Each handled source has its own W1C clear so nothing is lost
 if a new event lands while the handler runs.
 
@@ -342,7 +347,7 @@ worth recording rather than rediscovering.
 
 In September 2026 the Windows update KB5124008 switched on a previously
 feature-flag-gated validation in Microsoft's inbox `usbncm.sys` requiring
-`wNdbOutDivisor` - and by symmetry `wNdbInDivisor` - to be at least 4, a
+`wNdpOutDivisor` - and by symmetry `wNdpInDivisor` - to be at least 4, a
 power of 2, and no larger than `dwNtbOutMaxSize`. TinyUSB hardcoded both to
 1, so every CFG_TUD_NCM project inherited the same value, and NCM devices
 that had worked for years began failing on Windows 11 with Code 10,
@@ -381,12 +386,12 @@ the multicast bit cleared, so every board gets a distinct address with no
 per-board build - which matters, because hosts cache network settings
 against it and two boards sharing one on a machine fails confusingly.
 
-The flash question the proposal raised does not arise: `pico_unique_id`
+Reading the unique id does not touch flash at run time: `pico_unique_id`
 reads the id *before* `main()` - from the QSPI flash chip on RP2040, from
 chip information held in OTP on RP2350 - and caches it, so
 `pico_get_unique_board_id()` is a copy out of RAM. Nothing in this driver
 touches flash at any time, let alone from interrupt context. Erratum
-RP2350-E10, which the proposal flagged, concerns the A2 bootrom failing to
+RP2350-E10 concerns the A2 bootrom failing to
 set up flash before checking the partition table during a UF2 drag-and-drop
 download; it has nothing to do with runtime reads and does not apply here.
 An application that wants a specific address supplies six bytes in
@@ -975,7 +980,8 @@ the disk.
 
 ## Adding a class
 
-Implement a `usb_class_driver_t`:
+Implement a `usb_class_driver_t` and register an instance with
+`usb_class_register(&my_driver, &instance)` before `usb_device_init()`:
 
 ```c
 static const usb_class_driver_t my_driver = {
@@ -1000,8 +1006,7 @@ millisecond; return true while the host has yet to collect the notification
 while any courtesy dwell lasts. Return false once not configured: a bus
 reset during the wait ends it. See the CDC and NCM drivers.
 
-and register an instance with `usb_class_register(&my_driver, &instance)`
-before `usb_device_init()`. The HID driver (`hid/usb_hid.c`) is the short
+The HID driver (`hid/usb_hid.c`) is the short
 example, the CDC driver (`cdc/usb_cdc.c`) the fuller one, and the NCM
 driver (`ncm/usb_ncm.c`) the one to read for alternate settings, a framing
 layer over the bulk endpoints, and validating what the host sends.
