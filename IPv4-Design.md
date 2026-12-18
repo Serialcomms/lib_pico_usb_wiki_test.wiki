@@ -623,11 +623,14 @@ and DNS over TCP, an NTP clock discipline, mDNS queries, service discovery
 
 ## lib_pico_usb
 
-`lib_pico_usb/` is a copy of the upstream core, CDC-NCM class and core 1
-option, for now; its README records the commit and what it carries that
-upstream `main` does not yet have. The device end's MAC address
-is derived from the host end's as the lwIP glue does (locally administered,
-one bit flipped).
+lib_pico_usb is part of the same repository, in
+[`../../lib_pico_usb/`](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/lib_pico_usb), and is maintained with this
+stack rather than copied from elsewhere. `pico_ipv4_usb_ncm`
+(`usb_ncm/ipv4_usb_ncm.c`) binds the stack to its CDC-NCM driver; how the
+two meet is described from the USB side in
+[docs/DESIGN.md](Design#cdcncm-with-lib_pico_ipv4). The
+device end's MAC address is derived from the host end's as the lwIP glue
+does (locally administered, one bit flipped).
 
 ## Tests
 

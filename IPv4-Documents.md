@@ -14,8 +14,8 @@ carried here taken out.
 
 Paths in these documents, and in [../README.md](IPv4), are relative
 to the lib_pico_ipv4 repository.
-Its library folder is `../` here. `test/`, `tools/` and its examples are
-not in this repository, except `ncm_webpage` and `ncm_sockets`, which are
-in `../../examples/`. Its `examples/ncm_http` is not this repository's
-`examples/ncm_http`. The `lib_pico_usb/` it describes as a copy of
-upstream is this repository's `../../lib_pico_usb/`.
+Its library folder is `../` here. `test/` and its examples are not in
+this repository, except `ncm_webpage` and `ncm_sockets`, which are in
+`../../examples/`; of `tools/`, only `map_footprint.py` is. Its
+`examples/ncm_http` is not this repository's `examples/ncm_http`.
+lib_pico_usb is this repository's `../../lib_pico_usb/`.
