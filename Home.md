@@ -43,10 +43,10 @@ against Windows 10, Ubuntu and macOS hosts. Sections below expand on tap.
 |---|---|---|
 | USB core, CDC, HID, raw NCM | Windows 10, Ubuntu (Pimoroni Tiny 2350) | not affected |
 | Mass storage and the flash disk (`pico_usb_msc_flash`) | Ubuntu (Pico 2: read, write, eject and reinsert), Windows 10 (eject and reinsert) | not affected |
-| DHCP client and NTP (`ncm_ntp`) | Windows 10 ICS, Ubuntu shared mode | re-tested |
-| HTTP server (`ncm_http`) | Windows 10, Ubuntu, macOS (Safari, mDNS) | re-tested |
-| Telnet and raw TCP console (`pico_usb_ncm_telnet`) | `ncm_http` on hardware | re-tested |
-| SSH client (`pico_usb_ncm_ssh`) | `ssh_client` on RP2040 and RP2350 against OpenSSH | re-tested |
+| DHCP client and NTP (`ncm_ntp`) | Windows 10 ICS, Ubuntu shared mode | Ubuntu (Tiny 2350) |
+| HTTP server (`ncm_http`) | Windows 10, Ubuntu, macOS (Safari, mDNS) | Ubuntu (Tiny 2350) |
+| Telnet and raw TCP console (`pico_usb_ncm_telnet`) | `ncm_http` on hardware | Ubuntu (Tiny 2350) |
+| SSH client (`pico_usb_ncm_ssh`) | `ssh_client` on RP2040 and RP2350 against OpenSSH | Ubuntu (Tiny 2350) |
 | Web page (`ncm_webpage`) | | Ubuntu (Tiny 2350) |
 | Sockets (`ncm_sockets`) | | Ubuntu (Tiny 2350), in lib_pico_ipv4 |
 | Throughput (`ncm_iperf`) | | 7110 kbit/s to the device, 7910 from it: lib_pico_ipv4's own iPerf example (Tiny 2350); this repo's example not yet measured |
