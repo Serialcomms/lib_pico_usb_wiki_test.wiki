@@ -436,7 +436,7 @@ switch. `lib_pico_usb/CMakeLists.txt` adds it when
 elsewhere.
 
 lib_pico_ipv4 is IPv4 only, written for this link, and documents its own
-design ([lib_pico_ipv4/docs/DESIGN.md](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/lib_pico_ipv4/docs/DESIGN.md)); what follows
+design ([lib_pico_ipv4/docs/DESIGN.md](IPv4-Design)); what follows
 is only what matters on this side of the binding.
 
 ### Contexts
@@ -893,7 +893,7 @@ default disk is 1024 blocks, and FAT16 needs at least 4085 clusters.
 
 ### What mass storage does not include
 
-The commands it does answer are in [MSC_SCSI.md](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/MSC_SCSI.md).
+The commands it does answer are in [MSC_SCSI.md](MSC-SCSI).
 
 More than one logical unit, READ(12)/WRITE(12) and 16 byte CDBs (a 2 TB
 limit is not reached by flash), MODE SELECT, VERIFY with BYTCHK, and

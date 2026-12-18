@@ -1,7 +1,7 @@
 How packets move on the bus within a 1 ms frame, and how the USB
 interrupt hands work to the async workers of lib_pico_ipv4 and mass
 storage. The design behind each class is in [DESIGN.md](Design);
-abbreviations are in the [glossary](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/GLOSSARY.md).
+abbreviations are in the [glossary](Glossary).
 
 Contents:
 
@@ -62,7 +62,7 @@ What follows from it:
   interrupt endpoints (the NCM notification, HID reports) and the host
   controller's own scheduling all take slots. 19 x 64 bytes a
   millisecond is 9728 kbit/s, the ceiling `ncm_iperf` reports against
-  ([EXAMPLES.md](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/EXAMPLES.md)); the NTB headers and the library's work per
+  ([EXAMPLES.md](Examples)); the NTB headers and the library's work per
   packet take their share of that.
 * **Double buffering buys one transaction time.** Each endpoint has two
   64 byte buffers. While the host moves one, the interrupt has about

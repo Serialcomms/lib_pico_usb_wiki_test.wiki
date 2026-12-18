@@ -1,5 +1,5 @@
 Adding the library to a project, the class APIs, configuration, and
-interrupt context. Abbreviations are in the [glossary](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/GLOSSARY.md).
+interrupt context. Abbreviations are in the [glossary](Glossary).
 
 Contents:
 
@@ -262,7 +262,7 @@ The IP stack's options are in lib_pico_ipv4's `ipv4_config.h`
 The 2048-byte NCM defaults hold one frame each. For throughput, larger
 transfer blocks and transmit queue (`examples/ncm_iperf` builds with
 `NTB_IN 8192 / NTB_OUT 4096 / TX_QUEUE 8192`); see
-[EXAMPLES.md](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/EXAMPLES.md), *ncm_iperf*.
+[EXAMPLES.md](Examples), *ncm_iperf*.
 
 ## 7. Interrupt context
 
@@ -594,7 +594,7 @@ while (true) {
 shell's exit would: remaining output, exit status 0, then the close.
 
 `examples/ssh_server` is the console on its own, with board, network and
-SSH information ([EXAMPLES.md](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/EXAMPLES.md#8-ssh_server)). `ncm_http`
+SSH information ([EXAMPLES.md](Examples#8-ssh_server)). `ncm_http`
 builds with it too: `-DHTTP_CONSOLE=ssh -DSSH_PASSWORD=...` (`-DSSH_USER`,
 default `pico`). Only the password's SHA-256 goes into the firmware, and
 the stack is raised to 4 KB.
@@ -734,7 +734,7 @@ usb_device_init(&device_config);
     prompt for the eject (polkit) counts towards the time, so the warning
     appears even when nothing was written. "Can be safely unplugged"
     follows when the unmount completes. A remote desktop session asks
-    for that password on every eject: [HOST_LINUX.md](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/HOST_LINUX.md),
+    for that password on every eject: [HOST_LINUX.md](Host-Linux),
     section 3, has a polkit rule that removes the prompt.
   * **When the bit stays set.** The dirty bit stays set only when the
     disk goes away while the host still has it mounted: an application
@@ -767,6 +767,6 @@ usb_device_init(&device_config);
   alarm pool, mutex and semaphore code it brings (less if the application
   already uses them); 4.9 KB RAM, 4 KB of it the sector cache.
 
-The SCSI commands and sense data are listed in [MSC_SCSI.md](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/MSC_SCSI.md).
+The SCSI commands and sense data are listed in [MSC_SCSI.md](MSC-SCSI).
 `examples/msc_flash` is the disk with a serial console
-([EXAMPLES.md](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/EXAMPLES.md#9-msc_flash)).
+([EXAMPLES.md](Examples#9-msc_flash)).

@@ -1,1 +1,1 @@
-[Home](Home) · [Using](Using) · [Host Windows](Host-Windows) · [Design](Design) · [Timing](Timing)
+[Home](Home) · [Using](Using) · [Examples](Examples) · [Design](Design) · [Timing](Timing) · [Host Setup](Host-Setup) · [Glossary](Glossary) · [IPv4](IPv4)

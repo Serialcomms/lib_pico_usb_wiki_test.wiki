@@ -1,7 +1,7 @@
 Setting up a Windows host, and recovering one that has gone wrong.
-[HOST_SETUP.md](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/HOST_SETUP.md) covers the choice between NAT and bridging,
+[HOST_SETUP.md](Host-Setup) covers the choice between NAT and bridging,
 and what applies to all hosts. Abbreviations are in the
-[glossary](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/GLOSSARY.md).
+[glossary](Glossary).
 
 Contents:
 
@@ -30,14 +30,14 @@ through the shared connection. This is the recommended arrangement.
    Internet connection**. In **Home networking connection**, choose the
    Pico's interface. Click OK.
 
-   ![The Sharing tab, with the Home networking connection list open and Ethernet 2 selected](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/WINDOWS_SELECT_CONNECTION.png)
+   ![The Sharing tab, with the Home networking connection list open and Ethernet 2 selected](WINDOWS_SELECT_CONNECTION.png)
 
    Windows warns that it will set the Pico's adapter to `192.168.137.1`;
    that becomes the device's gateway. The internet connection now shows
    *Shared*, and *Unidentified network* on the Pico's connection is normal
    (section 3).
 
-   ![Network Connections after sharing: Main Ethernet shows Internet, Shared; Ethernet 2 shows Unidentified network, UsbNcm Host Device](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/WINDOWS_NETWORK_UNIDENTIFIED.png)
+   ![Network Connections after sharing: Main Ethernet shows Internet, Shared; Ethernet 2 shows Unidentified network, UsbNcm Host Device](WINDOWS_NETWORK_UNIDENTIFIED.png)
 
 4. **ICS persistence.** Without this, ICS loses its settings when the
    machine or the service restarts
@@ -82,9 +82,9 @@ opens **Service Settings**: a description, the device's address, the
 external port, TCP or UDP, and the internal port. The mapping goes away
 with the share.
 
-![Advanced Settings, Services tab, with a Pico Web 8080 entry ticked](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/WINDOWS_ADVANCED_SETTINGS.png)
+![Advanced Settings, Services tab, with a Pico Web 8080 entry ticked](WINDOWS_ADVANCED_SETTINGS.png)
 
-![Service Settings for Pico Web 8080: device 192.168.137.64, external port 8080 TCP, internal port 80](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/WINDOWS_SERVICE_SETTINGS.png)
+![Service Settings for Pico Web 8080: device 192.168.137.64, external port 8080 TCP, internal port 80](WINDOWS_SERVICE_SETTINGS.png)
 
 ICS has no address reservation. In practice the device keeps the same
 address, because its MAC comes from the board's unique ID. If it does
@@ -329,7 +329,7 @@ In Network Connections, rename `Ethernet 2` (or whatever it came up as) to
 something like `Pico RP2350`. No certificate, policy or INF, and it
 survives a reboot. Uninstalling the adapter loses it.
 
-![Network Connections with the device's connection renamed to Pico RP2350](https://github.com/Serialcomms/lib_pico_usb_ip_staging/blob/main/docs/WINDOWS_NETWORK_RENAMED.png)
+![Network Connections with the device's connection renamed to Pico RP2350](WINDOWS_NETWORK_RENAMED.png)
 
 Device Manager still shows *UsbNcm Host Device*. The rest of this section
 explains why the other routes fail.
