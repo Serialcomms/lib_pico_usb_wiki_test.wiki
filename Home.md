@@ -37,7 +37,7 @@ against Windows 10, Ubuntu and macOS hosts. Sections below expand on tap.
 </details>
 
 <details>
-<summary><b>Status: beta</b></summary>
+<summary><b>Status: RC1 (release candidate 1)</b></summary>
 
 | Area | Tested on |
 |---|---|
