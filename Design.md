@@ -467,6 +467,9 @@ core that started it. The two meet only at the NCM driver's lock-free rings
 and at `async_context_set_work_pending()`, which is safe across cores and
 from an interrupt.
 
+Timing of packets, NTBs and the stack's worker is in
+[TIMING.md](Timing#2-cdcncm-and-the-stack-worker).
+
 ### The dispatch point: the stack is a consumer of frames, not the owner
 
 Every received frame is offered to `ipv4_config_t.claim_frame` first, and
@@ -802,6 +805,9 @@ held out of flash. The mutex hazard remains in a smaller form: an
 application `flash_safe_execute()` on the same core should run through
 the context, and a write-back that cannot get the lockout keeps its
 sector dirty for the next try rather than dropping it.
+
+How a held write and a held CSW look on the bus is in
+[TIMING.md](Timing#3-mass-storage-and-its-worker).
 
 ### The thirteen cases
 

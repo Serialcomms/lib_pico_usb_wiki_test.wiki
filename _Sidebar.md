@@ -42,3 +42,8 @@
 * [Microsoft OS descriptors](Design#microsoft-os-descriptors)
 * [What is deliberately not here](Design#what-is-deliberately-not-here)
 * [Adding a class](Design#adding-a-class)
+
+**[Timing](Timing)**
+* [1. One full-speed frame](Timing#1-one-full-speed-frame)
+* [2. CDC/NCM and the stack worker](Timing#2-cdcncm-and-the-stack-worker)
+* [3. Mass storage and its worker](Timing#3-mass-storage-and-its-worker)
