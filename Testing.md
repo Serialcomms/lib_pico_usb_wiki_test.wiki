@@ -14,8 +14,9 @@ sudo test/sshd/run.sh ~/pico-sdk    # the SSH server against real SSH clients
 sudo test/iperf/run.sh              # ncm_iperf's endpoint against iperf 2
 ```
 
-`syntax_check.sh` checks the telnet console, the SSH client and server and
-the network examples against the headers in `lib_pico_ipv4/`; the SSH
+`syntax_check.sh` checks lib_pico_ipv4's own sources, the telnet console,
+the SSH client and server and the network examples against the headers in
+`lib_pico_ipv4/`; the SSH
 sources also need the SDK's mbedTLS submodule. `test/sshd` carries a
 host-test async context (`async_context_fake.c` and its headers), taken
 from lib_pico_ipv4's own test suite; `test/iperf` uses the same files.
@@ -38,12 +39,15 @@ On a board, rule out the USB hub first: see [USB_HUBS.md](USB-Hubs).
 
 ## Syntax check
 
-`syntax_check.sh` compiles every library and example source for both
-chips, and fails on `memcpy()` into USB DPRAM. It uses small stand-ins for
-the C library, except for `ncm_sockets`, whose POSIX layer needs newlib's
-own headers: it is checked against the arm-none-eabi toolchain's newlib, or
-the directory `NEWLIB_INCLUDE` names, and skipped with a note when neither
-is found. It once caught a `%` in a
+`syntax_check.sh` compiles every source of both libraries (lib_pico_usb
+and lib_pico_ipv4) and every example source for both chips, and fails on
+`memcpy()` into USB DPRAM. An example that reads `USB_IRQ_CORE` or a fixed
+address (`DEVICE_IP_A` ...) is compiled again with `USB_IRQ_CORE=1` and an
+address given, so both sides of those `#if`s are checked. It uses small
+stand-ins for the C library, except for `ncm_sockets` and lib_pico_ipv4's
+sockets layer, which need newlib's own headers: they are checked against
+the arm-none-eabi toolchain's newlib, or the directory `NEWLIB_INCLUDE`
+names, and skipped with a note when neither is found. It once caught a `%` in a
 CSS string passed as a `printf` format in `ncm_http`, which gcc built
 silently.
 
@@ -140,7 +144,8 @@ A test never seen to fail is not evidence.
 `test/sshd/run.sh` builds the server's sources, lib_pico_ipv4's core and
 TCP, and mbedTLS (with the library's own `mbedtls_config.h`) for the PC,
 and runs them on a Linux TAP interface (192.168.77.2) in place of the USB
-link. The host-test async context in `test/sshd`, moved on by the wall clock,
+link (the TAP interface is removed at the end, and on Ctrl-C). The
+host-test async context in `test/sshd`, moved on by the wall clock,
 stands in for the SDK's, and a file for the key's flash sector. OpenSSH's `ssh`, and PuTTY's
 `plink` when installed, then log in for real. Needs root (the TAP
 interface), `expect` and `sshpass`.
@@ -150,12 +155,15 @@ after a restart, with `StrictHostKeyChecking=yes`; the fingerprint the
 client records against the server's own; password login and echo; 400
 lines of output through the 4 KB ring and the client's window; 3000 bytes
 of input through the 256-byte window; the `@libssh.org` key exchange name
-and strict KEX; three wrong passwords disconnecting, each delayed; a
+and strict KEX; three wrong passwords disconnecting, each delayed (at
+least 1.3 s, timed in milliseconds, for three 0.5 s delays); a
 second connection refused while one is open; a silent client dropped at
 the login grace time; a logout from the device side ending with exit
 status 0; no protocol errors; AddressSanitizer and UBSan clean.
 The run uses shorter limits than the defaults (5 s grace, 0.5 s per
-failure). All 20 checks pass against OpenSSH.
+failure). All 20 checks pass against OpenSSH. `build.sh` keeps the
+mbedTLS library it builds in `$TMPDIR` and builds it again when
+`mbedtls_config.h`, the SDK or the compiler changes.
 
 Not covered there: the flash storage (`sshd_storage_flash.c`), the stdio
 binding, the console lock between cores, and the time the elliptic-curve

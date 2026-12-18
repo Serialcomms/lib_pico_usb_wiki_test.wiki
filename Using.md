@@ -350,16 +350,19 @@ timeout without costing earlier writes.
 There is nobody to tell, and the goodbyes are skipped, before enumeration
 and while suspended. A mass storage cache is then not written back by the
 disconnect: call `usb_msc_sync()` first, as `examples/msc_flash` does. There is no way to wait for the answer from an
-interrupt handler, so a reboot from one is a plain disconnect; that
-includes `usb_device_reboot_after_status()` below. Do not call either with
-interrupts disabled on the core that services the USB interrupt.
+interrupt handler, so a reboot from one is a plain disconnect. Do not call
+it with interrupts disabled on the core that services the USB interrupt.
 
 It works from either core. The other core keeps running during the wait,
 so stop any flash writes first.
 
 Inside a class driver's `control_request()`, call
 `usb_device_reboot_after_status()` instead: the reboot then waits until the
-host's request has completed. The CDC 1200-baud BOOTSEL reset uses this.
+host's request has completed, and runs in a user IRQ at the lowest
+priority, so the goodbyes and the mass storage write-back still happen. If
+it does not finish, the watchdog reboots into the application. If no user
+IRQ is free, it is a plain disconnect. The CDC 1200-baud BOOTSEL reset
+uses this.
 
 ## 10. Starting up without timing assumptions
 

@@ -392,6 +392,11 @@ record. It joins 224.0.0.251 and binds port 5353.
 * Probing: after a random 0 to 250 ms, three queries 250 ms apart, type
   ANY, unicast answer requested, with the proposed record in the authority
   section.
+* Another host probing for the name at the same time (RFC 6762 section
+  8.2): its authority records for the name are compared with ours, class,
+  then type, then data. If ours sort earlier, or equal its first while it
+  has more, probing starts again 1 s later; then the winner's answer to the
+  new probes is a conflict. An identical set is ignored.
 * Announcing: the record twice, 1 s apart, cache-flush set, TTL
   `PICO_IPV4_MDNS_TTL_SECONDS` (120).
 * Running: a question for the name, type A or ANY, is answered with the A
@@ -619,7 +624,7 @@ probing and announcing a fixed address, defence of an address, DHCP
 INIT-REBOOT, RELEASE and INFORM, TCP out-of-order queueing, SACK, window scaling,
 timestamps, urgent data, keep-alive, delayed acknowledgement, DNS caching
 and DNS over TCP, an NTP clock discipline, mDNS queries, service discovery
-(DNS-SD) and probe tie-breaking, IPv6.
+(DNS-SD), IPv6.
 
 ## lib_pico_usb
 

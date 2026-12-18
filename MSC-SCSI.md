@@ -38,6 +38,11 @@ in [USING.md](Using#14-mass-storage). Abbreviations (CDB, FUA, ASC, VPD
   INQUIRY or REQUEST SENSE fails once with UNIT ATTENTION, so that the host
   reads the medium again. Removal is reported as "medium not present", not
   as UNIT ATTENTION.
+* **Lost write-back.** A cached sector that fails to write back on a
+  sector switch or the idle write-back makes the next command other than
+  INQUIRY or REQUEST SENSE fail once with MEDIUM ERROR, WRITE ERROR
+  (03/0C/00). One found by SYNCHRONIZE CACHE, FUA or eject fails that
+  command instead.
 * **Ranges.** READ, WRITE and VERIFY check the range before any data
   moves: past the end, "LBA out of range". WRITE to a read-only medium,
   "write protected".

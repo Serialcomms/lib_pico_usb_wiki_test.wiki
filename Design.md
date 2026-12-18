@@ -132,7 +132,14 @@ packets, and appends a zero-length packet when the reply is shorter than
 `SET_ADDRESS`, and a reboot asked for with
 `usb_device_reboot_after_status()`, take effect only once the host has its
 answer. Their status packet is armed with `LAST_BUFF`, so the SIE raises
-`TRANS_COMPLETE` as it goes and the follow-up runs from that interrupt. No
+`TRANS_COMPLETE` as it goes and the follow-up runs from that interrupt.
+The reboot itself moves on from there to a user IRQ at the lowest
+priority, claimed on first use on the same core, which the USB interrupt
+can preempt: the orderly disconnect needs the interrupt running, and it
+is what writes back a mass storage cache. The watchdog is armed first to
+reboot into the application regardless, should that never finish. With no
+user IRQ free, or `PICO_USB_IRQ_PRIORITY` at the lowest priority itself,
+the reboot happens in the USB interrupt without goodbyes. No
 other packet is marked, so ordinary status stages carry no check for it. A
 status IN requested from inside a handler is armed when the handler
 returns, since the handler may ask for the reboot after acknowledging and a
@@ -237,7 +244,9 @@ Supported class requests: SET/GET_LINE_CODING (any baud rate, validated
 format), SET_CONTROL_LINE_STATE (DTR/RTS, with the 1200 baud BOOTSEL
 convention when enabled, off by default), SEND_BREAK. SERIAL_STATE notifications carry
 DCD/DSR/RING etc. to the host and coalesce if sent faster than the host
-polls.
+polls. The orderly disconnect's goodbye (DCD and DSR off) is waited for
+only while DTR is on: with the port closed, as after the 1200 baud
+request, the host is not reading notifications.
 
 Transmit: `usb_cdc_write()` copies into the ring and requests service; the
 interrupt fills the two hardware buffers from the ring. Receive: the
@@ -841,6 +850,23 @@ cache's identity changes only under the USB spin lock, which the
 interrupt holds around each packet's copy. A packet that races a
 write-back marks the cache dirty again after its copy, so it is written
 back next time rather than lost.
+
+`flash_safe_execute()` refuses while the other core runs code without
+having been set up as a lockout victim; going ahead with only this core's
+interrupts off would let it fetch from flash mid-erase, so a refused
+write-back keeps the sector dirty and tries again, and a SYNCHRONIZE CACHE
+meanwhile fails. Core 1 not yet launched counts as nothing to lock out
+(`PICO_MULTICORE_LOCKOUT_BEFORE_CORE1_STARTED`, which `CMakeLists.txt`
+sets for every target).
+
+A write-back that reads back wrong drops the sector: trying again would
+hold the host's next write for ever. If a command was waiting for it
+(SYNCHRONIZE CACHE, FUA, an eject) that command fails with a write error.
+Otherwise - the write-back on a move to another sector, or the idle one -
+the host had already been told its WRITE succeeded, so the medium's
+`write_lost()` reports it to the driver, which fails the next command but
+INQUIRY and REQUEST SENSE once with MEDIUM ERROR / WRITE ERROR, after any
+UNIT ATTENTION, as a deferred error. A new medium clears it.
 
 There is one cache, not one per open file, so writes alternating between
 sectors - data, FAT, directory - each cost a write-back. That keeps RAM

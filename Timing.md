@@ -209,7 +209,9 @@ either core for that time. The controller NAKs on its own once both OUT
 buffers are full: the held packet keeps one, and nothing drains the
 other. A CDC port in the same device (as in
 `examples/msc_flash`) stalls for the same 50 ms. The next sector with
-nothing dirty in the cache needs only the load.
+nothing dirty in the cache needs only the load. A write-back that reads
+back wrong here is reported on the host's next command, not this WRITE
+(a deferred error, [DESIGN.md](Design#the-flash-medium)).
 
 ### A write-back the host waits for
 

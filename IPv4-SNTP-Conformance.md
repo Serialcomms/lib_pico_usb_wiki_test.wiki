@@ -40,7 +40,7 @@ Status: **yes** conforms, **part** conforms in part, **no** does not,
 | 8 | Kiss-o'-death: stratum 0 with an ASCII code in the reference id | yes | See RFC 5905 7.4 |
 | 10 (1) | MUST NOT use a poll interval under 15 s | yes | Requests leave at least `PICO_IPV4_SNTP_MIN_INTERVAL_MS` (16 s) apart whatever the application asks; a build with less than 15000 fails a static assert |
 | 10 (2) | SHOULD back off exponentially on failure | yes | Examples: 1 minute, doubling to 1 hour, reset by an answer |
-| 10 (3) | SHOULD allow the server to be configured | part | Build time only: `-DNTP_SERVER_NAME`. No run-time settings store |
+| 10 (3) | SHOULD allow the server to be configured | part | Build time only: `-DNTP_SERVER`. No run-time settings store |
 | 10 (4) | Server from DHCP SHOULD be preferred where offered | no | DHCP option 42 is not requested |
 | 10 (5), (6) | SHOULD use a DNS name, resolved again at each poll | yes | Examples resolve the name before every request |
 | 10 (7) | Vendors SHOULD NOT default to a server that is not theirs | part | Examples default to `pool.ntp.org`. A product should use its own pool vendor zone |

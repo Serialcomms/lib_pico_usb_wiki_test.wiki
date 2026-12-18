@@ -49,7 +49,7 @@ Status, obsoletion and STD/BCP numbers are from the RFC Editor's index, December
 | 5905 | Network Time Protocol Version 4 | Proposed Standard; obsoletes RFC 4330 | Packet format, timestamp format and eras, SNTP client operation (section 14) | `ipv4_sntp.c` |
 | 4330 | Simple Network Time Protocol (SNTP) Version 4 | Informational; obsoleted by RFC 5905 | Read for the client checks of its section 5 and the rules of section 10, which 5905 does not restate | `ipv4_sntp.c` |
 | 9109 | NTPv4: Port Randomization | Proposed Standard | A random source port for each request | `ipv4_sntp.c` |
-| 6762 | Multicast DNS | Proposed Standard | Responder for one host name: probing, announcing, answering, known-answer suppression, legacy unicast, NSEC denial, goodbye; deviations are below | `mdns/` |
+| 6762 | Multicast DNS | Proposed Standard | Responder for one host name: probing with the simultaneous-probe tie-break, announcing, answering, known-answer suppression, legacy unicast, NSEC denial, goodbye; deviations are below | `mdns/` |
 | 4034 | Resource Records for the DNS Security Extensions | Proposed Standard | NSEC record data format only, as RFC 6762 section 6.1 uses it | `ipv4_mdns.c` |
 
 ## Partly implemented
@@ -161,7 +161,7 @@ Clause by clause, conforming points included: [SNTP_CONFORMANCE.md](IPv4-SNTP-Co
 | 4330 5 | Reply's root delay and root dispersion MAY be checked (each between 0 and 1 s) | RFC 5905's root distance test instead: delay / 2 + dispersion under 16 s | A far server is still good enough for a wall clock; an unsynchronised one is not |
 | 5905 A.5.1.1 | Reference timestamp later than the transmit timestamp is a bad header; a zero receive timestamp is invalid | Neither checked | Peer process tests, not required of an SNTP client |
 | 5905 7.3 | Poll field carries the sender's poll exponent | 0 | RFC 4330 section 4; the library does not know the application's interval |
-| 4330 10 (3) | SHOULD allow the server to be configured | Any address may be asked; the examples take `-DNTP_SERVER_NAME` at build time, default `pool.ntp.org` | No run-time settings store. A product should use its own pool vendor zone |
+| 4330 10 (3) | SHOULD allow the server to be configured | Any address may be asked; the examples take `-DNTP_SERVER` at build time, default `pool.ntp.org` | No run-time settings store. A product should use its own pool vendor zone |
 | 4330 10 (4) | Server from DHCP preferred | Option 42 not requested | The DHCP client asks for mask, router and DNS only |
 | 4330 10; 5905 7.4 | Poll interval, backoff, and what follows a kiss code | The library holds requests 16 s apart and reports DENY/RSTR and RATE as two results; the rest is the application's | No polling in the library. The examples do all of it |
 | 4330 10 | Pattern: first request randomised over 1 to 5 minutes after start | The examples ask as soon as a lease is bound | The pattern is for fleets that power up together; one USB device does not |
@@ -172,7 +172,6 @@ Clause by clause, conforming points included: [SNTP_CONFORMANCE.md](IPv4-SNTP-Co
 
 | Section | Requirement | Here | Reason |
 |---|---|---|---|
-| 8.2 | Simultaneous probe tie-breaking: compare records with another prober's and defer if earlier | Other hosts' probes are ignored while probing | Two devices with one name powered at the same instant both claim it; the first answer either hears from the other is then a conflict |
 | 9 | On conflict, SHOULD choose a new name and probe again | Stops and calls `conflict`; the application renames | A name chosen silently is a name nobody knows |
 | 9 | On seeing its own record with other data while running, MAY defend once before conceding | Concedes at once | - |
 | 5.4 | A probe question may also be answered by multicast | Unicast only, while the last multicast was within a quarter of the TTL | - |

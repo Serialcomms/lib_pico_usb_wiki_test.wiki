@@ -51,7 +51,7 @@ cmake --build build
 
 `examples/ncm_sockets` builds the same way. Options: `-DUSB_IRQ_CORE=1` to
 service USB on core 1; `-DDEVICE_HOSTNAME=pico-ipv4`;
-`-DNTP_SERVER_NAME=pool.ntp.org` for `ncm_webpage`; `-DDEVICE_IP=...` (a
+`-DNTP_SERVER=pool.ntp.org` for `ncm_webpage`; `-DDEVICE_IP=...` (a
 /24) to use a fixed address instead of DHCP (no DNS server, so no time).
 
 ### Visual Studio Code

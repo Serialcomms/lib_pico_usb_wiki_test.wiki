@@ -267,7 +267,7 @@ the page, the clock and the LED all run in lib_pico_ipv4's async context
 on core 0. `USB_IRQ_CORE=1` moves only the USB interrupt.
 
 The address comes by DHCP, or from `-DDEVICE_IP` (a /24). With DHCP the
-lease's DNS server resolves `NTP_SERVER_NAME` and SNTP sets the always-on
+lease's DNS server resolves `NTP_SERVER` and SNTP sets the always-on
 timer, hourly; after a failure the retry interval doubles from a minute,
 and a server answering RATE is asked half as often. With a fixed address
 there is no DNS server, so the clock is set only if the timer kept it
@@ -279,7 +279,7 @@ Configure-time options:
 | --- | --- | --- |
 | `DEVICE_HOSTNAME` | `pico-ipv4` | DHCP host name and `<name>.local` |
 | `DEVICE_IP` | none (DHCP) | Fixed address in a /24 |
-| `NTP_SERVER_NAME` | `pool.ntp.org` | NTP server name |
+| `NTP_SERVER` | `pool.ntp.org` | NTP server name |
 | `HTTP_PORT` | 80 | TCP port |
 | `HTTP_REFRESH_SECONDS` | 5 | Page auto-refresh; 0 turns it off |
 | `HTTP_MAX_CONNECTIONS` | 3 | Connection slots |
